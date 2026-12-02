@@ -1352,6 +1352,18 @@ h1.title {
   }
 }
 
+@media (min-width: 432px) and (max-width: 1025px) {
+  .poster_area {
+    max-height: none;
+    padding-right: 0;
+  }
+  .poster {
+    display: block;
+    max-height: none;
+    aspect-ratio: 5/3;
+  }
+}
+
 .info_area {
   background-color: var(--container-bg);
   grid-area: info;

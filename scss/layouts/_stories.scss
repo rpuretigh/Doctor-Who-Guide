@@ -209,7 +209,21 @@
     width: 100%;
     max-height: inherit;
     object-fit: cover;
-    object-position: 0 80%;  
+    object-position: 0 80%;
+  }
+}
+
+// tablets (e.g. iPad portrait): a fixed 13rem strip crops wide screens down to a
+// thin slice, so scale the strip's height with its width to keep the phone framing
+@media (min-width: 432px) and ($mobile) {
+  .poster_area {
+    max-height: none;
+    padding-right: 0;
+  }
+  .poster {
+    display: block;
+    max-height: none;
+    aspect-ratio: 5 / 3;
   }
 }
 
