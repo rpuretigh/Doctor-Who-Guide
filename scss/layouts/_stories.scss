@@ -228,6 +228,9 @@
 
   @media ($mobile) {
    height: fit-content;
+   // single-column layout: info sits below the poster, full width
+   grid-column: 1 / -1;
+   grid-row: 2 / 3;
   }
 }
 
