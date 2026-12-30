@@ -1692,7 +1692,7 @@ function postData(data) {
       let story_writer = results.Writer;
       let story_script_editor = results.ScriptEditor;
       let story_producer = results.Producer;
-      let story_composer = results.Music;
+      let story_composer = results.Composer;
       let story_cast = results.Actors;
       let story_episodes = results.EpisodeInfo;
       // 
@@ -1841,7 +1841,7 @@ function postData(data) {
       displayCastCrew(results, "Actors", story_cast, cast, cast_area);
 
       //set music to dix
-      displayCastCrew(results, "Music", story_composer, composer, composer_area);
+      displayCastCrew(results, "Composer", story_composer, composer, composer_area);
 
       // get episode information
       let ep_names = loopThroughEpisodes(story_episodes);
@@ -1861,7 +1861,7 @@ function loopThroughEpisodes(story_episodes) {
   story_episodes.forEach((info) => {
     ep_name.textContent = info.EpisodeName;
     ep_number.textContent = info.EpisodeSeason;
-    const date = new Date(info.EpisodeDate).toLocaleDateString({ year: 'numeric', month: '2-digit', day: '2-digit' });
+    const date = new Date(info.EpisodeDate).toLocaleDateString('en-US', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'UTC' });
     ep_date.textContent = date;
     ep_runtime.textContent = info.EpisodeRuntime;
     // ep_viewers.textContent = info.EpisodeViewers;
@@ -1913,7 +1913,7 @@ function loopThroughArray(array) {
  * @return {Date} - returns date formatted properly
  */
 function ISODateFormatter(isodate) {
-  return new Date(isodate).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: '2-digit' });
+  return new Date(isodate).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: '2-digit', timeZone: 'UTC' });
 }
 
 /**
